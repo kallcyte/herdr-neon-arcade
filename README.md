@@ -151,7 +151,7 @@ Pasang tema "Neon Arcade" untuk OpenCode, omp, dan Hermes di komputermu dari rep
 Catatan:
 
 - Backup dulu config yang disentuh kalau mau mudah kembali.
-- **OpenCode**: tema ini hanya punya mode gelap, jadi `"mode": "dark"` membuatnya selalu dipakai. Setelah mengubah `cli.json`, jalankan `opencode reload` atau buka ulang TUI.
+- **OpenCode**: tema ini hanya punya mode gelap, jadi `"mode": "dark"` membuatnya selalu dipakai. Background utama memakai `#100a20` (background terminal Herdr) supaya menyatu dengan pane di sekitarnya, dengan panel `#1f1540`/`#2a1d52` dan border `#2e2159`. Setelah mengubah `cli.json`, jalankan `opencode reload` atau buka ulang TUI.
 - **omp**: `theme.dark` dan `theme.light` sama-sama diarahkan ke `neon-arcade` supaya konsisten; kembalikan ke `titanium` / `light` untuk revert. File di `~/.omp/agent/themes/` dipantau dan dimuat ulang saat berubah.
 - **Hermes**: `hermes skin use neon-arcade` mengubah `display.skin` di `~/.hermes/config.yaml`; gateway menerapkannya live (~1 detik) ke CLI/TUI/desktop. Untuk revert: `hermes skin use default`. Banner logo, hero, dan spinner arcade aktif di CLI/TUI; desktop memakai palet gelap yang sama.
 - Tema companion ini tidak ikut disalin oleh prompt install Herdr di atas.
