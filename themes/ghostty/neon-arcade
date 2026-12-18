@@ -1,0 +1,27 @@
+# Neon Arcade — tema Ghostty untuk Herdr
+# Pasang di ~/.config/ghostty/themes/neon-arcade lalu set:
+#   theme = neon-arcade
+
+background = #100a20
+foreground = #ece7ff
+cursor-color = #ff5cc8
+cursor-text = #1c0b2c
+selection-background = #3d2a78
+selection-foreground = #f7f4ff
+
+palette = 0=#2a2246
+palette = 1=#ff5c8a
+palette = 2=#5df2a0
+palette = 3=#ffd866
+palette = 4=#61b8ff
+palette = 5=#d57bff
+palette = 6=#4bf0e6
+palette = 7=#d9d2f7
+palette = 8=#6d6396
+palette = 9=#ff88ab
+palette = 10=#8affc0
+palette = 11=#ffe89a
+palette = 12=#8fd0ff
+palette = 13=#e6a8ff
+palette = 14=#8cf7f0
+palette = 15=#f7f4ff

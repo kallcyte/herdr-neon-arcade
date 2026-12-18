@@ -1,0 +1,23 @@
+{
+  "name": "Neon Arcade",
+  "background": "#100a20",
+  "foreground": "#ece7ff",
+  "cursorColor": "#ff5cc8",
+  "selectionBackground": "#3d2a78",
+  "black": "#2a2246",
+  "red": "#ff5c8a",
+  "green": "#5df2a0",
+  "yellow": "#ffd866",
+  "blue": "#61b8ff",
+  "purple": "#d57bff",
+  "cyan": "#4bf0e6",
+  "white": "#d9d2f7",
+  "brightBlack": "#6d6396",
+  "brightRed": "#ff88ab",
+  "brightGreen": "#8affc0",
+  "brightYellow": "#ffe89a",
+  "brightBlue": "#8fd0ff",
+  "brightPurple": "#e6a8ff",
+  "brightCyan": "#8cf7f0",
+  "brightWhite": "#f7f4ff"
+}

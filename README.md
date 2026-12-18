@@ -16,6 +16,9 @@ Semua sprite bergerak dengan animasi idle masing-masing (ghost melayang & kedip,
 | `themes/opencode/neon-arcade.json` | Tema custom OpenCode V2 (`base` lengkap + hue ramp `dark`) dengan palet Neon Arcade. |
 | `themes/omp/neon-arcade.json` | Tema custom omp / oh-my-pi (semua token warna, ANSI 16, symbol preset `nerd`). |
 | `themes/hermes/neon-arcade.yaml` | Skin Hermes untuk CLI, TUI, dan desktop (44 token warna, spinner, branding, banner neon). |
+| `themes/ghostty/neon-arcade` | Tema Ghostty: background `#100a20`, cursor pink, selection ungu, 16 warna ANSI. |
+| `themes/windows-terminal/neon-arcade.json` | Skema warna Windows Terminal (PowerShell di Windows): background, cursor, selection, 16 ANSI. |
+| `themes/powershell/neon-arcade.ps1` | Warna syntax PSReadLine untuk PowerShell 7+. |
 | `layouts/neon-arcade.json` + `.svg` | Layout `neon-arcade` (clone dari layout `main` v0.1.21) dengan empat blok sidebar memakai mod `arcade-side`. |
 | `mods/arcade-side/` | Clone dari `sheet-side` v0.1.21: daftar Spaces + Agents, menu klik kanan, dan **Sprite picker** 6×4. Kode: `main.js`, `spaces.js`, `menus.js`, `agents.js`, `sidebar.js`. |
 | `mods/arcade-side/pixels/` | 24 sprite: 52 SVG (base + frame animasi), 48 animated WebP (16 px untuk sidebar, 18 px untuk rail), dan `build.mjs` untuk rebuild. |
@@ -98,15 +101,18 @@ herdr-app status
 
 Herdr memuat perubahan mod secara live dalam ~1 detik; layout langsung aktif setelah `layout.switch`. Untuk kembali, tekan `ctrl+shift+l` atau jalankan `herdr-app do layout.switch '{"name":"main"}'`. Untuk uninstall, hapus file yang disalin.
 
-## Tema senada untuk OpenCode, omp, dan Hermes
+## Tema senada untuk OpenCode, omp, Hermes, dan terminal
 
-Palet Neon Arcade yang sama juga tersedia untuk OpenCode, omp (oh-my-pi), dan Hermes di folder `themes/` repo ini:
+Palet Neon Arcade yang sama juga tersedia untuk OpenCode, omp (oh-my-pi), Hermes, Ghostty, dan PowerShell/Windows Terminal di folder `themes/` repo ini:
 
 | Aplikasi | File | Format |
 | --- | --- | --- |
 | OpenCode (diuji v2.4.4) | `themes/opencode/neon-arcade.json` | Tema custom V2: `base` lengkap + `dark.hue` (8 hue ramp × 9 langkah + alias `accent`, `interactive`, `neutral`) |
 | omp / oh-my-pi (diuji v19.7.1) | `themes/omp/neon-arcade.json` | Tema custom JSON: semua token warna wajib + opsional, `terminal.ansi` 16 warna, `symbols.preset: nerd` |
 | Hermes | `themes/hermes/neon-arcade.yaml` | Skin YAML untuk CLI/TUI/desktop: 44 token warna, spinner, branding, `banner_logo` + `banner_hero` |
+| Ghostty (diuji v1.4.0) | `themes/ghostty/neon-arcade` | Tema Ghostty: background `#100a20`, cursor `#ff5cc8`, selection `#3d2a78`, 16 warna ANSI |
+| Windows Terminal (PowerShell di Windows) | `themes/windows-terminal/neon-arcade.json` | Skema warna Windows Terminal: background, cursor, selection, 16 warna ANSI |
+| PowerShell 7+ | `themes/powershell/neon-arcade.ps1` | Warna syntax PSReadLine (command, string, number, comment, error, selection) |
 
 Warnanya sama dengan Herdr: canvas `#0b0718`, background terminal `#100a20`, chrome `#150e2b`, surface `#1b1236`, popover `#1f1540`, border `#2e2159`, teks `#ece7ff`, accent pink `#ff5cc8`, cyan `#4bf0e6`, mint `#5df2a0`, kuning `#ffd866`, merah `#ff6188`.
 
@@ -130,6 +136,17 @@ omp config set theme.light neon-arcade
 mkdir -p ~/.hermes/skins
 cp /tmp/herdr-neon-arcade/themes/hermes/neon-arcade.yaml ~/.hermes/skins/
 hermes skin use neon-arcade
+
+# Ghostty
+mkdir -p ~/.config/ghostty/themes
+cp /tmp/herdr-neon-arcade/themes/ghostty/neon-arcade ~/.config/ghostty/themes/
+# lalu set "theme = neon-arcade" di ~/.config/ghostty/config
+
+# Windows Terminal + PowerShell (Windows)
+# 1. Tambahkan themes/windows-terminal/neon-arcade.json ke array "schemes" di settings.json Windows Terminal.
+# 2. Set "colorScheme": "Neon Arcade" di profil PowerShell.
+# 3. Tambahkan baris ini ke $PROFILE PowerShell:
+#    . "C:\path\ke\herdr-neon-arcade\themes\powershell\neon-arcade.ps1"
 ```
 
 Atau pakai prompt AI agent:
@@ -154,6 +171,8 @@ Catatan:
 - **OpenCode**: tema ini hanya punya mode gelap, jadi `"mode": "dark"` membuatnya selalu dipakai. Background utama memakai `#100a20` (background terminal Herdr) supaya menyatu dengan pane di sekitarnya, dengan panel `#1f1540`/`#2a1d52` dan border `#2e2159`. Setelah mengubah `cli.json`, jalankan `opencode reload` atau buka ulang TUI.
 - **omp**: `theme.dark` dan `theme.light` sama-sama diarahkan ke `neon-arcade` supaya konsisten; kembalikan ke `titanium` / `light` untuk revert. File di `~/.omp/agent/themes/` dipantau dan dimuat ulang saat berubah.
 - **Hermes**: `hermes skin use neon-arcade` mengubah `display.skin` di `~/.hermes/config.yaml`; gateway menerapkannya live (~1 detik) ke CLI/TUI/desktop. Untuk revert: `hermes skin use default`. Banner logo, hero, dan spinner arcade aktif di CLI/TUI; desktop memakai palet gelap yang sama.
+- **Ghostty**: tema ada di `~/.config/ghostty/themes/neon-arcade`, diaktifkan dengan `theme = neon-arcade` di config Ghostty. Ghostty memuat ulang config secara live; untuk revert, kembalikan baris `theme` ke tema sebelumnya (misalnya `dark:Ethereal,light:Ethereal`). Cek dengan `ghostty +validate-config`.
+- **PowerShell/Windows Terminal**: skema Windows Terminal dan warna PSReadLine tidak mengubah profil secara otomatis — salin sesuai langkah di atas. PowerShell di macOS memakai warna terminal Ghostty; file PSReadLine tetap bisa dipakai untuk syntax highlighting di PowerShell 7+.
 - Tema companion ini tidak ikut disalin oleh prompt install Herdr di atas.
 
 ## Yang kamu dapatkan
