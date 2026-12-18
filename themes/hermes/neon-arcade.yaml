@@ -1,0 +1,97 @@
+name: neon-arcade
+description: "Neon Arcade — dark neon pink, cyan, and mint (Herdr companion)"
+colors:
+  background: "#0b0718"
+  ui_text: "#ece7ff"
+  ui_border: "#2e2159"
+  ui_accent: "#ff5cc8"
+  ui_primary: "#4bf0e6"
+  ui_label: "#b3a8dd"
+  ui_ok: "#5df2a0"
+  ui_warn: "#ffd866"
+  ui_error: "#ff6188"
+  ui_tool: "#4bf0e6"
+  ui_thinking: "#9d92c7"
+  diff_added: "#5df2a0"
+  diff_removed: "#ff6188"
+  diff_added_word: "#8affc0"
+  diff_removed_word: "#ff88ab"
+  syntax_string: "#5df2a0"
+  syntax_number: "#ffd866"
+  syntax_keyword: "#ff5cc8"
+  syntax_comment: "#8076ab"
+  banner_border: "#2e2159"
+  banner_title: "#ff5cc8"
+  banner_accent: "#4bf0e6"
+  banner_dim: "#8076ab"
+  banner_text: "#ece7ff"
+  prompt: "#ff5cc8"
+  input_rule: "#ff5cc8"
+  response_border: "#4bf0e6"
+  status_bar_bg: "#150e2b"
+  status_bar_text: "#ece7ff"
+  status_bar_strong: "#ff5cc8"
+  status_bar_dim: "#8076ab"
+  status_bar_good: "#5df2a0"
+  status_bar_warn: "#ffd866"
+  status_bar_bad: "#ffb454"
+  status_bar_critical: "#ff6188"
+  session_label: "#b3a8dd"
+  session_border: "#2e2159"
+  completion_menu_bg: "#1f1540"
+  completion_menu_current_bg: "#33246a"
+  completion_menu_meta_bg: "#150e2b"
+  completion_menu_meta_current_bg: "#2a1d52"
+  selection_bg: "#3d2a78"
+  shell_dollar: "#4bf0e6"
+  voice_status_bg: "#150e2b"
+spinner:
+  waiting_faces:
+    - "(◉)"
+    - "(◎)"
+    - "(○)"
+    - "(●)"
+    - "(◌)"
+  thinking_faces:
+    - "(◔)"
+    - "(◑)"
+    - "(◐)"
+    - "(◓)"
+    - "(◕)"
+  thinking_verbs:
+    - "inserting coin"
+    - "loading level"
+    - "spawning pixels"
+    - "warping zones"
+    - "crediting lives"
+    - "reading high score"
+    - "buffering sprites"
+    - "rolling the RNG"
+  wings:
+    - ["⟪✦", "✦⟫"]
+    - ["⟪◆", "◆⟫"]
+    - ["⟪✧", "✧⟫"]
+    - ["⟪◇", "◇⟫"]
+branding:
+  agent_name: "Neon Hermes"
+  welcome: "Welcome to Neon Arcade! Insert a prompt to start."
+  goodbye: "Game over — insert coin to continue! ✦"
+  response_label: " ✦ Neon "
+  prompt_symbol: "❯"
+  help_header: "(✦) Available Commands"
+tool_prefix: "▸"
+banner_logo: |
+  [#ff5cc8]╭──────────────────────────────────────────────────────────╮[/]
+  [#ff5cc8]│[/][bold #4bf0e6]                  N E O N   A R C A D E                   [/][#ff5cc8]│[/]
+  [#ff5cc8]│[/][#ffd866]        insert coin  ·  press start  ·  24 sprites        [/][#ff5cc8]│[/]
+  [#ff5cc8]╰──────────────────────────────────────────────────────────╯[/]
+banner_hero: |
+  [#ff5cc8]             ██          ██             [/]
+  [#ff5cc8]               ██      ██               [/]
+  [#ff5cc8]             ██████████████             [/]
+  [#d57bff]           ████  ██████  ████           [/]
+  [#d57bff]         ██████████████████████         [/]
+  [#4bf0e6]         ██  ██████████████  ██         [/]
+  [#4bf0e6]         ██  ██          ██  ██         [/]
+  [#8cf7f0]               ████  ████               [/]
+  [dim #8076ab]       neon arcade · insert coin        [/]
