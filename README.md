@@ -30,6 +30,7 @@ Semua sprite bergerak dengan animasi idle masing-masing (ghost melayang & kedip,
 | `themes/yazi/theme.toml` | Override parsial tema Yazi. |
 | `themes/fastfetch/config.jsonc` | Config fastfetch: logo macOS kecil berwarna neon, key/title/output neon. |
 | `themes/iterm2/neon-arcade.json` + `.itermcolors` | Dynamic profile iTerm2 dan preset warna yang bisa diimpor. |
+| `assets/neon-arcade-wallpaper.png` + `.svg` | Wallpaper desktop 5K (5120×2880) dengan sprite pixel-art repo dan grid arcade neon. |
 | `layouts/neon-arcade.json` + `.svg` | Layout `neon-arcade` (clone dari layout `main` v0.1.21) dengan empat blok sidebar memakai mod `arcade-side`. |
 | `mods/arcade-side/` | Clone dari `sheet-side` v0.1.21: daftar Spaces + Agents, menu klik kanan, dan **Sprite picker** 6×4. Kode: `main.js`, `spaces.js`, `menus.js`, `agents.js`, `sidebar.js`. |
 | `mods/arcade-side/pixels/` | 24 sprite: 52 SVG (base + frame animasi), 48 animated WebP (16 px untuk sidebar, 18 px untuk rail), dan `build.mjs` untuk rebuild. |
@@ -135,6 +136,7 @@ Palet Neon Arcade yang sama juga tersedia untuk OpenCode, omp (oh-my-pi), Hermes
 | Yazi (v26.9.1) | `themes/yazi/theme.toml` | Override parsial `theme.toml` (mgr, tabs, mode, status, which, confirm, spot, notify, pick, input, cmp, tasks, help) |
 | fastfetch (v2.70.0) | `themes/fastfetch/config.jsonc` | Config dengan logo macOS kecil berwarna neon dan warna key/title/output/separator |
 | iTerm2 | `themes/iterm2/neon-arcade.json`, `themes/iterm2/neon-arcade.itermcolors` | Dynamic profile dan preset `.itermcolors` (background `#100a20`, ANSI Neon Arcade) |
+| Wallpaper desktop | `assets/neon-arcade-wallpaper.png` (5K) / `.svg` | Latar gelap dengan area ikon yang lapang dan 24 sprite pixel-art |
 
 Warnanya sama dengan Herdr: canvas `#0b0718`, background terminal `#100a20`, chrome `#150e2b`, surface `#1b1236`, popover `#1f1540`, border `#2e2159`, teks `#ece7ff`, accent pink `#ff5cc8`, cyan `#4bf0e6`, mint `#5df2a0`, kuning `#ffd866`, ungu `#d57bff`, biru `#61b8ff`, merah `#ff6188`.
 
@@ -214,6 +216,18 @@ cp /tmp/herdr-neon-arcade/themes/fastfetch/config.jsonc ~/.config/fastfetch/conf
 mkdir -p "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
 cp /tmp/herdr-neon-arcade/themes/iterm2/neon-arcade.json "$HOME/Library/Application Support/iTerm2/DynamicProfiles/"
 #    atau impor themes/iterm2/neon-arcade.itermcolors lewat Settings → Profiles → Colors → Color Presets → Import
+
+# 9. Wallpaper desktop macOS
+mkdir -p ~/Pictures/Neon-Arcade
+cp /tmp/herdr-neon-arcade/assets/neon-arcade-wallpaper.png ~/Pictures/Neon-Arcade/
+osascript -e 'tell application "Finder" to set desktop picture to POSIX file (POSIX path of (path to home folder) & "Pictures/Neon-Arcade/neon-arcade-wallpaper.png")'
+
+# 10. PowerShell 7+ (jalankan di Windows PowerShell, bukan zsh)
+#    Salin themes/powershell/neon-arcade.ps1 ke $HOME\Documents\PowerShell\
+#    lalu tambahkan ke $PROFILE:
+#    . "$HOME\Documents\PowerShell\neon-arcade.ps1"
+#    Tambahkan themes/windows-terminal/neon-arcade.json ke schemes Windows Terminal
+#    dan pilih colorScheme "Neon Arcade" pada profil PowerShell.
 ```
 
 Atau pakai prompt AI agent:
@@ -250,6 +264,8 @@ Catatan:
 - **Yazi**: `~/.config/yazi/theme.toml` parsial; warna yang tidak disebut memakai preset Yazi, jadi aman jika Yazi menambah kunci baru.
 - **fastfetch**: `~/.config/fastfetch/config.jsonc` memakai logo `macOS` kecil dengan warna neon. `neofetch` tidak diubah karena output-nya sudah mengikuti palet ANSI terminal (Ghostty/Herdr).
 - **iTerm2**: aplikasi iTerm2 belum terpasang di mesin ini, jadi profil belum bisa diaktifkan. File Dynamic Profile sudah disalin ke `~/Library/Application Support/iTerm2/DynamicProfiles/neon-arcade.json`; setelah iTerm2 terpasang, pilih profil **Neon Arcade** di Settings → Profiles, atau impor `themes/iterm2/neon-arcade.itermcolors`.
+- **Wallpaper desktop**: `assets/neon-arcade-wallpaper.png` berukuran 5120×2880, disalin ke `~/Pictures/Neon-Arcade/` dan dipasang sebagai wallpaper desktop utama. Versi SVG mandiri juga tersedia untuk diubah ukurannya.
+- **PowerShell**: file PSReadLine dan skema Windows Terminal sudah tersedia di `themes/powershell/` dan `themes/windows-terminal/`. PowerShell/Windows Terminal tidak dipasang di Mac ini, jadi belum dapat diterapkan atau diuji di mesin lokal. Di Windows, salin skrip ke `$HOME\Documents\PowerShell\neon-arcade.ps1`, dot-source dari `$PROFILE`, lalu tambahkan skema JSON ke array `schemes` Windows Terminal dan pilih `Neon Arcade` pada profil PowerShell.
 - Tema companion ini tidak ikut disalin oleh prompt install Herdr di atas.
 
 ## Yang kamu dapatkan
