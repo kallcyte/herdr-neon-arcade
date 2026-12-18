@@ -1,0 +1,55 @@
+# Neon Arcade for lazygit
+# Palette from themes/neon.json (Herdr Neon Arcade)
+# Install (macOS): ~/Library/Application Support/lazygit/config.yml
+#                  merge the `gui.theme` block if you already have other settings.
+
+gui:
+  theme:
+    # focused window border — neon cyan
+    activeBorderColor:
+      - "#4bf0e6"
+      - bold
+
+    # unfocused window border — muted violet
+    inactiveBorderColor:
+      - "#2e2159"
+
+    # focused window while searching — neon yellow
+    searchingActiveBorderColor:
+      - "#ffd866"
+      - bold
+
+    # keybinding hints in the bottom line
+    optionsTextColor:
+      - "#b3a8dd"
+
+    # selected row text and background
+    selectedLineFgColor:
+      - "#f7f4ff"
+      - bold
+    selectedLineBgColor:
+      - "#2a1d52"
+
+    # selected row when the view is not focused
+    inactiveViewSelectedLineBgColor:
+      - "#1b1236"
+
+    # copied (cherry-picked) commit
+    cherryPickedCommitFgColor:
+      - "#ffd866"
+    cherryPickedCommitBgColor:
+      - "#1b1236"
+
+    # marked base commit (rebase)
+    markedBaseCommitFgColor:
+      - "#d57bff"
+    markedBaseCommitBgColor:
+      - "#2a1d52"
+
+    # files with unstaged changes
+    unstagedChangesColor:
+      - "#ff6188"
+
+    # default text
+    defaultFgColor:
+      - "#ece7ff"

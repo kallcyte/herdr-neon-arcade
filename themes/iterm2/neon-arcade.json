@@ -1,0 +1,162 @@
+{
+  "Profiles": [
+    {
+      "Name": "Neon Arcade",
+      "Guid": "6e6f6e2d-6172-6361-6465-000000000001",
+      "Dynamic Profile Parent Name": "Dark Background",
+      "Cursor Type": 0,
+      "Blinking Cursor": true,
+      "Transparency": 0.0,
+      "Background Color": {
+        "Red Component": 0.062745,
+        "Green Component": 0.039216,
+        "Blue Component": 0.12549,
+        "Color Space": "sRGB"
+      },
+      "Foreground Color": {
+        "Red Component": 0.92549,
+        "Green Component": 0.905882,
+        "Blue Component": 1.0,
+        "Color Space": "sRGB"
+      },
+      "Bold Color": {
+        "Red Component": 0.968627,
+        "Green Component": 0.956863,
+        "Blue Component": 1.0,
+        "Color Space": "sRGB"
+      },
+      "Cursor Color": {
+        "Red Component": 1.0,
+        "Green Component": 0.360784,
+        "Blue Component": 0.784314,
+        "Color Space": "sRGB"
+      },
+      "Cursor Text Color": {
+        "Red Component": 0.062745,
+        "Green Component": 0.039216,
+        "Blue Component": 0.12549,
+        "Color Space": "sRGB"
+      },
+      "Selection Color": {
+        "Red Component": 0.2,
+        "Green Component": 0.141176,
+        "Blue Component": 0.415686,
+        "Color Space": "sRGB"
+      },
+      "Selected Text Color": {
+        "Red Component": 0.968627,
+        "Green Component": 0.956863,
+        "Blue Component": 1.0,
+        "Color Space": "sRGB"
+      },
+      "Link Color": {
+        "Red Component": 0.294118,
+        "Green Component": 0.941176,
+        "Blue Component": 0.901961,
+        "Color Space": "sRGB"
+      },
+      "Badge Color": {
+        "Red Component": 1.0,
+        "Green Component": 0.360784,
+        "Blue Component": 0.784314,
+        "Color Space": "sRGB"
+      },
+      "Ansi 0 Color": {
+        "Red Component": 0.164706,
+        "Green Component": 0.133333,
+        "Blue Component": 0.27451,
+        "Color Space": "sRGB"
+      },
+      "Ansi 1 Color": {
+        "Red Component": 1.0,
+        "Green Component": 0.360784,
+        "Blue Component": 0.541176,
+        "Color Space": "sRGB"
+      },
+      "Ansi 2 Color": {
+        "Red Component": 0.364706,
+        "Green Component": 0.94902,
+        "Blue Component": 0.627451,
+        "Color Space": "sRGB"
+      },
+      "Ansi 3 Color": {
+        "Red Component": 1.0,
+        "Green Component": 0.847059,
+        "Blue Component": 0.4,
+        "Color Space": "sRGB"
+      },
+      "Ansi 4 Color": {
+        "Red Component": 0.380392,
+        "Green Component": 0.721569,
+        "Blue Component": 1.0,
+        "Color Space": "sRGB"
+      },
+      "Ansi 5 Color": {
+        "Red Component": 0.835294,
+        "Green Component": 0.482353,
+        "Blue Component": 1.0,
+        "Color Space": "sRGB"
+      },
+      "Ansi 6 Color": {
+        "Red Component": 0.294118,
+        "Green Component": 0.941176,
+        "Blue Component": 0.901961,
+        "Color Space": "sRGB"
+      },
+      "Ansi 7 Color": {
+        "Red Component": 0.85098,
+        "Green Component": 0.823529,
+        "Blue Component": 0.968627,
+        "Color Space": "sRGB"
+      },
+      "Ansi 8 Color": {
+        "Red Component": 0.427451,
+        "Green Component": 0.388235,
+        "Blue Component": 0.588235,
+        "Color Space": "sRGB"
+      },
+      "Ansi 9 Color": {
+        "Red Component": 1.0,
+        "Green Component": 0.533333,
+        "Blue Component": 0.670588,
+        "Color Space": "sRGB"
+      },
+      "Ansi 10 Color": {
+        "Red Component": 0.541176,
+        "Green Component": 1.0,
+        "Blue Component": 0.752941,
+        "Color Space": "sRGB"
+      },
+      "Ansi 11 Color": {
+        "Red Component": 1.0,
+        "Green Component": 0.909804,
+        "Blue Component": 0.603922,
+        "Color Space": "sRGB"
+      },
+      "Ansi 12 Color": {
+        "Red Component": 0.560784,
+        "Green Component": 0.815686,
+        "Blue Component": 1.0,
+        "Color Space": "sRGB"
+      },
+      "Ansi 13 Color": {
+        "Red Component": 0.901961,
+        "Green Component": 0.658824,
+        "Blue Component": 1.0,
+        "Color Space": "sRGB"
+      },
+      "Ansi 14 Color": {
+        "Red Component": 0.54902,
+        "Green Component": 0.968627,
+        "Blue Component": 0.941176,
+        "Color Space": "sRGB"
+      },
+      "Ansi 15 Color": {
+        "Red Component": 0.968627,
+        "Green Component": 0.956863,
+        "Blue Component": 1.0,
+        "Color Space": "sRGB"
+      }
+    }
+  ]
+}

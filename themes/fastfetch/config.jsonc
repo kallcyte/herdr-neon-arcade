@@ -1,0 +1,57 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  // Neon Arcade for fastfetch
+  // Palette from themes/neon.json (Herdr Neon Arcade)
+  // Install: ~/.config/fastfetch/config.jsonc
+  "logo": {
+    "type": "small",
+    "source": "macOS",
+    "padding": { "top": 1, "right": 3, "left": 2 },
+    "color": {
+      "1": "#ff5cc8",
+      "2": "#d57bff",
+      "3": "#4bf0e6",
+      "4": "#61b8ff",
+      "5": "#5df2a0",
+      "6": "#ffd866",
+      "7": "#ff6188"
+    }
+  },
+  "display": {
+    "separator": "  ›  ",
+    "key": { "width": 12 },
+    "color": {
+      "keys": "#4bf0e6",
+      "title": "#ff5cc8",
+      "output": "#ece7ff",
+      "separator": "#8076ab"
+    }
+  },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "terminal",
+    "display",
+    "de",
+    "wm",
+    "theme",
+    "icons",
+    "font",
+    "cursor",
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    "disk",
+    "localip",
+    "battery",
+    "break",
+    "colors"
+  ]
+}

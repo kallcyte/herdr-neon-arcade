@@ -1,0 +1,79 @@
+# Neon Arcade for btop
+# Palette from themes/neon.json (Herdr Neon Arcade)
+
+# Main background and text
+theme[main_bg]="#100a20"
+theme[main_fg]="#ece7ff"
+
+# Box titles
+theme[title]="#ece7ff"
+
+# Highlight for keyboard shortcuts
+theme[hi_fg]="#ff5cc8"
+
+# Selected items
+theme[selected_bg]="#2a1d52"
+theme[selected_fg]="#f7f4ff"
+
+# Inactive / disabled text
+theme[inactive_fg]="#8076ab"
+
+# Graph overlay text (uptime, scale labels)
+theme[graph_text]="#b3a8dd"
+
+# Misc accents inside process box
+theme[proc_misc]="#4bf0e6"
+
+# Box outlines — muted violet borders
+theme[cpu_box]="#2e2159"
+theme[mem_box]="#2e2159"
+theme[net_box]="#2e2159"
+theme[proc_box]="#2e2159"
+
+# Divider lines
+theme[div_line]="#2e2159"
+
+# Temperature meter: cyan → yellow → red
+theme[temp_start]="#4bf0e6"
+theme[temp_mid]="#ffd866"
+theme[temp_end]="#ff6188"
+
+# CPU graph: cyan → blue → purple
+theme[cpu_start]="#4bf0e6"
+theme[cpu_mid]="#61b8ff"
+theme[cpu_end]="#d57bff"
+
+# Memory / disk free meter: red → yellow → mint
+theme[free_start]="#ff6188"
+theme[free_mid]="#ffd866"
+theme[free_end]="#5df2a0"
+
+# Cached meter: blue → cyan → mint
+theme[cached_start]="#61b8ff"
+theme[cached_mid]="#4bf0e6"
+theme[cached_end]="#5df2a0"
+
+# Available meter: red → yellow → mint
+theme[available_start]="#ff6188"
+theme[available_mid]="#ffd866"
+theme[available_end]="#5df2a0"
+
+# Used meter: mint → yellow → red
+theme[used_start]="#5df2a0"
+theme[used_mid]="#ffd866"
+theme[used_end]="#ff6188"
+
+# Download graph: mint → cyan → blue
+theme[download_start]="#5df2a0"
+theme[download_mid]="#4bf0e6"
+theme[download_end]="#61b8ff"
+
+# Upload graph: purple → pink → red
+theme[upload_start]="#d57bff"
+theme[upload_mid]="#ff5cc8"
+theme[upload_end]="#ff6188"
+
+# Process gradient (threads / mem / cpu usage): cyan → yellow → pink
+theme[process_start]="#4bf0e6"
+theme[process_mid]="#ffd866"
+theme[process_end]="#ff5cc8"

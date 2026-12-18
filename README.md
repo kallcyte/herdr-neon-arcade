@@ -19,6 +19,17 @@ Semua sprite bergerak dengan animasi idle masing-masing (ghost melayang & kedip,
 | `themes/ghostty/neon-arcade` | Tema Ghostty: background `#100a20`, cursor pink, selection ungu, 16 warna ANSI. |
 | `themes/windows-terminal/neon-arcade.json` | Skema warna Windows Terminal (PowerShell di Windows): background, cursor, selection, 16 ANSI. |
 | `themes/powershell/neon-arcade.ps1` | Warna syntax PSReadLine untuk PowerShell 7+. |
+| `themes/ghostty/shaders/neon-arcade-crt.glsl` | Shader CRT Ghostty: scanline fosfor, aperture grille RGB, bloom, vignette, flicker halus saat fokus. |
+| `themes/starship/starship.toml` | Prompt Starship Neon Arcade: dua baris `╭─`/`╰─❯`, palette `neon_arcade`, modul git/bahasa/waktu. |
+| `themes/zsh/neon-arcade.zsh` | Warna `LS_COLORS`, menu completion zsh, dan `FZF_DEFAULT_OPTS` (di-source dari `~/.zshrc`). |
+| `themes/tmux/neon-arcade.conf` | Tema tmux: status bar, chip sesi pink, window aktif cyan, border cyan, mode ungu. |
+| `themes/btop/neon-arcade.theme` | Tema btop: box border ungu, grafik & meter gradasi neon. |
+| `themes/zed/neon-arcade.json` | Tema Zed "Neon Arcade": 140 token UI + syntax, terminal ANSI Neon Arcade. |
+| `themes/neovim/neon-arcade.lua` + `plugins-neon-arcade.lua` + `lualine-neon-arcade.lua` | Colorscheme Neovim (LazyVim), spec aktivasi, dan tema lualine. |
+| `themes/lazygit/neon-arcade.yml` | Blok `gui.theme` lazygit (border, selection, diff, commit). |
+| `themes/yazi/theme.toml` | Override parsial tema Yazi. |
+| `themes/fastfetch/config.jsonc` | Config fastfetch: logo macOS kecil berwarna neon, key/title/output neon. |
+| `themes/iterm2/neon-arcade.json` + `.itermcolors` | Dynamic profile iTerm2 dan preset warna yang bisa diimpor. |
 | `layouts/neon-arcade.json` + `.svg` | Layout `neon-arcade` (clone dari layout `main` v0.1.21) dengan empat blok sidebar memakai mod `arcade-side`. |
 | `mods/arcade-side/` | Clone dari `sheet-side` v0.1.21: daftar Spaces + Agents, menu klik kanan, dan **Sprite picker** 6×4. Kode: `main.js`, `spaces.js`, `menus.js`, `agents.js`, `sidebar.js`. |
 | `mods/arcade-side/pixels/` | 24 sprite: 52 SVG (base + frame animasi), 48 animated WebP (16 px untuk sidebar, 18 px untuk rail), dan `build.mjs` untuk rebuild. |
@@ -113,8 +124,19 @@ Palet Neon Arcade yang sama juga tersedia untuk OpenCode, omp (oh-my-pi), Hermes
 | Ghostty (diuji v1.4.0) | `themes/ghostty/neon-arcade` | Tema Ghostty: background `#100a20`, cursor `#ff5cc8`, selection `#3d2a78`, 16 warna ANSI |
 | Windows Terminal (PowerShell di Windows) | `themes/windows-terminal/neon-arcade.json` | Skema warna Windows Terminal: background, cursor, selection, 16 warna ANSI |
 | PowerShell 7+ | `themes/powershell/neon-arcade.ps1` | Warna syntax PSReadLine (command, string, number, comment, error, selection) |
+| Ghostty CRT shader (v1.4.0) | `themes/ghostty/shaders/neon-arcade-crt.glsl` | Shader Shadertoy-style: scanline, aperture grille, bloom, vignette, chromatic fringe tipis, flicker saat fokus |
+| Starship (v1.24.0) | `themes/starship/starship.toml` | Prompt dua baris `╭─`/`╰─❯` dengan palette `neon_arcade`; semua simbol modul asli dipertahankan |
+| zsh + fzf (fzf 0.74.5) | `themes/zsh/neon-arcade.zsh` | `LS_COLORS`, warna menu completion zsh, `FZF_DEFAULT_OPTS` |
+| tmux (v3.8) | `themes/tmux/neon-arcade.conf` | Status bar, chip sesi pink, window aktif cyan, border cyan, mode ungu; plugin tpm + tmux-sensible tetap |
+| btop (v1.4.8) | `themes/btop/neon-arcade.theme` | Tema btop 40 kunci warna dengan gradasi neon |
+| Zed (v1.29.3) | `themes/zed/neon-arcade.json` | Tema family "Neon Arcade" (dark): 140 kunci UI + 46 kunci syntax + 16 ANSI |
+| Neovim (v0.12.6, LazyVim 13) | `themes/neovim/neon-arcade.lua`, `plugins-neon-arcade.lua`, `lualine-neon-arcade.lua` | Colorscheme lengkap (UI, syntax, Treesitter, LSP, diagnostics, plugin LazyVim) + tema lualine |
+| lazygit (v0.66.2) | `themes/lazygit/neon-arcade.yml` | Blok `gui.theme` untuk `~/Library/Application Support/lazygit/config.yml` |
+| Yazi (v26.9.1) | `themes/yazi/theme.toml` | Override parsial `theme.toml` (mgr, tabs, mode, status, which, confirm, spot, notify, pick, input, cmp, tasks, help) |
+| fastfetch (v2.70.0) | `themes/fastfetch/config.jsonc` | Config dengan logo macOS kecil berwarna neon dan warna key/title/output/separator |
+| iTerm2 | `themes/iterm2/neon-arcade.json`, `themes/iterm2/neon-arcade.itermcolors` | Dynamic profile dan preset `.itermcolors` (background `#100a20`, ANSI Neon Arcade) |
 
-Warnanya sama dengan Herdr: canvas `#0b0718`, background terminal `#100a20`, chrome `#150e2b`, surface `#1b1236`, popover `#1f1540`, border `#2e2159`, teks `#ece7ff`, accent pink `#ff5cc8`, cyan `#4bf0e6`, mint `#5df2a0`, kuning `#ffd866`, merah `#ff6188`.
+Warnanya sama dengan Herdr: canvas `#0b0718`, background terminal `#100a20`, chrome `#150e2b`, surface `#1b1236`, popover `#1f1540`, border `#2e2159`, teks `#ece7ff`, accent pink `#ff5cc8`, cyan `#4bf0e6`, mint `#5df2a0`, kuning `#ffd866`, ungu `#d57bff`, biru `#61b8ff`, merah `#ff6188`.
 
 ### Install manual
 
@@ -147,6 +169,51 @@ cp /tmp/herdr-neon-arcade/themes/ghostty/neon-arcade ~/.config/ghostty/themes/
 # 2. Set "colorScheme": "Neon Arcade" di profil PowerShell.
 # 3. Tambahkan baris ini ke $PROFILE PowerShell:
 #    . "C:\path\ke\herdr-neon-arcade\themes\powershell\neon-arcade.ps1"
+
+# ── Terminal, shell, editor (1–8) ────────────────────────────────────────────
+# 1. Ghostty CRT shader
+mkdir -p ~/.config/ghostty/shaders
+cp /tmp/herdr-neon-arcade/themes/ghostty/shaders/neon-arcade-crt.glsl ~/.config/ghostty/shaders/
+#    tambahkan ke ~/.config/ghostty/config:
+#    custom-shader = ~/.config/ghostty/shaders/neon-arcade-crt.glsl
+
+# 2. Starship prompt + warna zsh (LS_COLORS, completion, fzf)
+cp /tmp/herdr-neon-arcade/themes/starship/starship.toml ~/.config/starship.toml
+mkdir -p ~/.config/neon-arcade
+cp /tmp/herdr-neon-arcade/themes/zsh/neon-arcade.zsh ~/.config/neon-arcade/shell.zsh
+#    tambahkan ke ~/.zshrc:
+#    [[ -f "$HOME/.config/neon-arcade/shell.zsh" ]] && source "$HOME/.config/neon-arcade/shell.zsh"
+
+# 3. tmux
+cp /tmp/herdr-neon-arcade/themes/tmux/neon-arcade.conf ~/.tmux.conf
+tmux source-file ~/.tmux.conf
+
+# 4. btop
+mkdir -p ~/.config/btop/themes
+cp /tmp/herdr-neon-arcade/themes/btop/neon-arcade.theme ~/.config/btop/themes/
+#    set color_theme = "neon-arcade" di ~/.config/btop/btop.conf
+
+# 5. Zed + Neovim
+mkdir -p ~/.config/zed/themes
+cp /tmp/herdr-neon-arcade/themes/zed/neon-arcade.json ~/.config/zed/themes/
+#    set "theme": { "mode": "dark", "dark": "Neon Arcade" } di ~/.config/zed/settings.json
+mkdir -p ~/.config/nvim/colors ~/.config/nvim/lua/plugins ~/.config/nvim/lua/lualine/themes
+cp /tmp/herdr-neon-arcade/themes/neovim/neon-arcade.lua ~/.config/nvim/colors/
+cp /tmp/herdr-neon-arcade/themes/neovim/plugins-neon-arcade.lua ~/.config/nvim/lua/plugins/neon-arcade.lua
+cp /tmp/herdr-neon-arcade/themes/neovim/lualine-neon-arcade.lua ~/.config/nvim/lua/lualine/themes/neon-arcade.lua
+
+# 6. lazygit (macOS)
+cp /tmp/herdr-neon-arcade/themes/lazygit/neon-arcade.yml "$HOME/Library/Application Support/lazygit/config.yml"
+
+# 7. yazi + fastfetch
+mkdir -p ~/.config/yazi ~/.config/fastfetch
+cp /tmp/herdr-neon-arcade/themes/yazi/theme.toml ~/.config/yazi/theme.toml
+cp /tmp/herdr-neon-arcade/themes/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
+
+# 8. iTerm2 (opsional — app belum terpasang di mesin ini)
+mkdir -p "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
+cp /tmp/herdr-neon-arcade/themes/iterm2/neon-arcade.json "$HOME/Library/Application Support/iTerm2/DynamicProfiles/"
+#    atau impor themes/iterm2/neon-arcade.itermcolors lewat Settings → Profiles → Colors → Color Presets → Import
 ```
 
 Atau pakai prompt AI agent:
@@ -173,6 +240,16 @@ Catatan:
 - **Hermes**: `hermes skin use neon-arcade` mengubah `display.skin` di `~/.hermes/config.yaml`; gateway menerapkannya live (~1 detik) ke CLI/TUI/desktop. Untuk revert: `hermes skin use default`. Banner logo, hero, dan spinner arcade aktif di CLI/TUI; desktop memakai palet gelap yang sama.
 - **Ghostty**: tema ada di `~/.config/ghostty/themes/neon-arcade`, diaktifkan dengan `theme = neon-arcade` di config Ghostty. Ghostty memuat ulang config secara live; untuk revert, kembalikan baris `theme` ke tema sebelumnya (misalnya `dark:Ethereal,light:Ethereal`). Cek dengan `ghostty +validate-config`.
 - **PowerShell/Windows Terminal**: skema Windows Terminal dan warna PSReadLine tidak mengubah profil secara otomatis — salin sesuai langkah di atas. PowerShell di macOS memakai warna terminal Ghostty; file PSReadLine tetap bisa dipakai untuk syntax highlighting di PowerShell 7+.
+- **Ghostty CRT shader**: baris `custom-shader = ~/.config/ghostty/shaders/neon-arcade-crt.glsl` di `~/.config/ghostty/config` mengaktifkan efek CRT (scanline, aperture grille, bloom, vignette, tanpa warp geometris supaya teks tetap tajam). Ghostty memuat ulang config secara live (`cmd+shift+,` di macOS). Flicker hanya berjalan di pane yang fokus. Untuk mematikan, komentari baris `custom-shader`; kalau edit shader membuat jendela hitam, komentari baris itu lalu reload.
+- **Starship + zsh**: `starship.toml` mengganti prompt menjadi `╭─ …` / `╰─❯` dengan palette `neon_arcade`; semua simbol modul dari config lama dipertahankan. `~/.config/neon-arcade/shell.zsh` di-source dari `~/.zshrc` dan hanya mengatur `LS_COLORS`, `list-colors` completion zsh, serta `FZF_DEFAULT_OPTS` — tidak menyentuh PATH, alias, atau tool init. Buka tab shell baru (atau `source ~/.zshrc`) supaya aktif. Revert: kembalikan `~/.config/starship.toml` dan hapus dua baris `neon-arcade/shell.zsh` dari `~/.zshrc`.
+- **tmux**: seluruh isi `~/.tmux.conf` diganti versi Neon Arcade (plugin `tpm` + `tmux-sensible` tetap dideklarasikan). Reload dengan `tmux source-file ~/.tmux.conf` atau buka sesi baru. Revert: `cp ~/.tmux.conf.bak-<timestamp> ~/.tmux.conf`.
+- **btop**: `color_theme = "neon-arcade"` di `~/.config/btop/btop.conf`; file tema di `~/.config/btop/themes/neon-arcade.theme`. Revert ke `Default`.
+- **Zed**: `~/.config/zed/themes/neon-arcade.json` + `"theme": { "mode": "dark", "dark": "Neon Arcade" }` di `~/.config/zed/settings.json`. Restart Zed kalau tema belum muncul. Tema light tidak diubah (tetap Tokyo Night Light kalau kamu kembali ke `mode: "system"`).
+- **Neovim**: tiga file baru (tidak ada config lama yang diubah): `colors/neon-arcade.lua`, `lua/plugins/neon-arcade.lua`, `lua/lualine/themes/neon-arcade.lua`. Spec plugin mengarahkan `LazyVim/LazyVim` `opts.colorscheme = "neon-arcade"`; lualine (`theme = "auto"`) otomatis memakai file lualine neon. Revert: hapus tiga file itu (kembali ke tokyonight).
+- **lazygit**: `~/Library/Application Support/lazygit/config.yml` (sebelumnya kosong) diisi blok `gui.theme`; kalau kamu punya setting lain, gabungkan blok `gui.theme` saja, jangan timpa seluruh file. Revert: kembalikan file `.bak-<timestamp>`.
+- **Yazi**: `~/.config/yazi/theme.toml` parsial; warna yang tidak disebut memakai preset Yazi, jadi aman jika Yazi menambah kunci baru.
+- **fastfetch**: `~/.config/fastfetch/config.jsonc` memakai logo `macOS` kecil dengan warna neon. `neofetch` tidak diubah karena output-nya sudah mengikuti palet ANSI terminal (Ghostty/Herdr).
+- **iTerm2**: aplikasi iTerm2 belum terpasang di mesin ini, jadi profil belum bisa diaktifkan. File Dynamic Profile sudah disalin ke `~/Library/Application Support/iTerm2/DynamicProfiles/neon-arcade.json`; setelah iTerm2 terpasang, pilih profil **Neon Arcade** di Settings → Profiles, atau impor `themes/iterm2/neon-arcade.itermcolors`.
 - Tema companion ini tidak ikut disalin oleh prompt install Herdr di atas.
 
 ## Yang kamu dapatkan

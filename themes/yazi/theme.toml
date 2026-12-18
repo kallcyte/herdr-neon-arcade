@@ -1,0 +1,92 @@
+# Neon Arcade for Yazi
+# Palette from themes/neon.json (Herdr Neon Arcade)
+# Install: ~/.config/yazi/theme.toml
+# Partial override: anything not listed falls back to Yazi's preset theme.
+
+[mgr]
+cwd = { fg = "#4bf0e6", bold = true }
+find_keyword = { fg = "#ffd866", bold = true }
+find_position = { fg = "#ff5cc8", bg = "#100a20", bold = true }
+symlink_target = { fg = "#d57bff", italic = true }
+marker_copied = { fg = "#5df2a0", bg = "#5df2a0" }
+marker_cut = { fg = "#ff6188", bg = "#ff6188" }
+marker_marked = { fg = "#4bf0e6", bg = "#4bf0e6" }
+marker_selected = { fg = "#ffd866", bg = "#ffd866" }
+count_copied = { fg = "#100a20", bg = "#5df2a0" }
+count_cut = { fg = "#100a20", bg = "#ff6188" }
+count_selected = { fg = "#100a20", bg = "#ffd866" }
+border_style = { fg = "#2e2159" }
+
+[tabs]
+active = { fg = "#100a20", bg = "#ff5cc8", bold = true }
+inactive = { fg = "#b3a8dd", bg = "#150e2b" }
+
+[mode]
+normal_main = { fg = "#100a20", bg = "#4bf0e6", bold = true }
+normal_alt = { fg = "#4bf0e6", bg = "#1b1236", bold = true }
+select_main = { fg = "#100a20", bg = "#ff5cc8", bold = true }
+select_alt = { fg = "#ff5cc8", bg = "#1b1236", bold = true }
+unset_main = { fg = "#100a20", bg = "#ff6188", bold = true }
+unset_alt = { fg = "#ff6188", bg = "#1b1236", bold = true }
+
+[status]
+overall = { fg = "#ece7ff" }
+perm_sep = { fg = "#2e2159" }
+perm_type = { fg = "#5df2a0" }
+perm_read = { fg = "#ffd866" }
+perm_write = { fg = "#ff6188" }
+perm_exec = { fg = "#4bf0e6" }
+progress_label = { fg = "#ece7ff", bold = true }
+progress_normal = { fg = "#5df2a0", bg = "#1b1236" }
+progress_error = { fg = "#ffd866", bg = "#ff6188" }
+
+[which]
+border = { fg = "#ff5cc8" }
+cand = { fg = "#4bf0e6" }
+rest = { fg = "#8076ab" }
+desc = { fg = "#d57bff" }
+separator_style = { fg = "#8076ab" }
+
+[confirm]
+border = { fg = "#ff5cc8" }
+title = { fg = "#ff5cc8", bold = true }
+btn_yes = { fg = "#100a20", bg = "#5df2a0", bold = true }
+btn_no = { fg = "#ece7ff", bg = "#2a1d52" }
+
+[spot]
+border = { fg = "#ff5cc8" }
+title = { fg = "#ff5cc8", bold = true }
+tbl_col = { fg = "#4bf0e6", bold = true }
+tbl_cell = { fg = "#100a20", bg = "#ffd866", bold = true }
+
+[notify]
+title_info = { fg = "#5df2a0", bold = true }
+title_warn = { fg = "#ffd866", bold = true }
+title_error = { fg = "#ff6188", bold = true }
+
+[pick]
+border = { fg = "#ff5cc8" }
+active = { fg = "#ff5cc8", bold = true }
+inactive = { fg = "#b3a8dd" }
+
+[input]
+border = { fg = "#ff5cc8" }
+title = { fg = "#ff5cc8", bold = true }
+value = { fg = "#ece7ff" }
+hint = { fg = "#8076ab", italic = true }
+selected = { fg = "#100a20", bg = "#4bf0e6", bold = true }
+
+[cmp]
+border = { fg = "#ff5cc8" }
+active = { fg = "#100a20", bg = "#ff5cc8", bold = true }
+inactive = { fg = "#b3a8dd" }
+
+[tasks]
+border = { fg = "#ff5cc8" }
+title = { fg = "#ff5cc8", bold = true }
+hovered = { fg = "#ff5cc8", bold = true }
+
+[help]
+border = { fg = "#ff5cc8" }
+chord = { fg = "#4bf0e6", bold = true }
+hovered = { fg = "#100a20", bg = "#ff5cc8", bold = true }
