@@ -13,10 +13,12 @@ Each sprite has its own idle animation (ghost floats & blinks, heart beats, pacm
 | Path | Description |
 | --- | --- |
 | `themes/neon.json` | Herdr `neon` theme: canvas `#0b0718`, chrome `#150e2b`, surface `#1b1236`, accent `#ff5cc8`, ring `#4bf0e6`, plus 16 ANSI colors. |
+| `themes/neon-light.json` | Herdr `neon-light` theme ("Neon Arcade Light"): canvas `#e6e6e6`, chrome `#e6e6e6`, surface `#ffffff`, background `#f2f2f2`, accent `#d91b9b`, ring `#00a6a0`, text `#160e2b`, plus 16 ANSI colors. |
 | `themes/opencode/neon-arcade.json` | OpenCode V2 custom theme (full `base` + `dark` hue ramps) using the Neon Arcade palette. |
 | `themes/omp/neon-arcade.json` | omp / oh-my-pi custom theme (all color tokens, 16 ANSI colors, `nerd` symbol preset). |
 | `themes/hermes/neon-arcade.yaml` | Hermes skin for CLI, TUI, and desktop (44 color tokens, spinner, branding, neon banner). |
 | `themes/ghostty/neon-arcade` | Ghostty theme: background `#100a20`, pink cursor, purple selection, 16 ANSI colors. |
+| `themes/ghostty/neon-arcade-light` | Ghostty light theme: background `#f2f2f2`, foreground `#160e2b`, pink cursor `#d91b9b`, selection `#e2d9f2`, 16 ANSI colors. |
 | `themes/windows-terminal/neon-arcade.json` | Windows Terminal color scheme (PowerShell on Windows): background, cursor, selection, 16 ANSI colors. |
 | `themes/powershell/neon-arcade.ps1` | PSReadLine syntax colors for PowerShell 7+. |
 | `themes/ghostty/shaders/neon-arcade-crt.glsl` | Ghostty CRT shader: phosphor scanlines, RGB aperture grille, bloom, vignette, subtle flicker when focused. |
@@ -98,6 +100,7 @@ The same Neon Arcade palette is also available for OpenCode, omp (oh-my-pi), Her
 | omp / oh-my-pi (tested v19.7.1) | `themes/omp/neon-arcade.json` | Custom JSON theme: all required + optional color tokens, 16-color `terminal.ansi`, `symbols.preset: nerd` |
 | Hermes | `themes/hermes/neon-arcade.yaml` | YAML skin for CLI/TUI/desktop: 44 color tokens, spinner, branding, `banner_logo` + `banner_hero` |
 | Ghostty (tested v1.4.0) | `themes/ghostty/neon-arcade` | Ghostty theme: background `#100a20`, cursor `#ff5cc8`, selection `#3d2a78`, 16 ANSI colors |
+| Ghostty Light (tested v1.4.0) | `themes/ghostty/neon-arcade-light` | Ghostty light theme: background `#f2f2f2`, foreground `#160e2b`, cursor `#d91b9b`, selection `#e2d9f2`, 16 ANSI colors |
 | Windows Terminal (PowerShell on Windows) | `themes/windows-terminal/neon-arcade.json` | Windows Terminal color scheme: background, cursor, selection, 16 ANSI colors |
 | PowerShell 7+ | `themes/powershell/neon-arcade.ps1` | PSReadLine syntax colors (command, string, number, comment, error, selection) |
 | Ghostty CRT shader (v1.4.0) | `themes/ghostty/shaders/neon-arcade-crt.glsl` | Shadertoy-style shader: scanlines, aperture grille, bloom, vignette, subtle chromatic fringe, focus-only flicker |
@@ -243,9 +246,42 @@ Notes:
 - **PowerShell**: the PSReadLine script and Windows Terminal scheme live in `themes/powershell/` and `themes/windows-terminal/`. On Windows, copy the script to `$HOME\Documents\PowerShell\neon-arcade.ps1`, dot-source it from `$PROFILE`, add the JSON scheme to Windows Terminal's `schemes` array, and choose `Neon Arcade` on your PowerShell profile.
 - These companion themes are not copied by the Herdr install prompt above.
 
+## Neon Arcade Light
+
+A light-mode variant of the same palette is included for bright rooms and light-themed desktops. The original dark-mode files are unchanged.
+
+| File | Description |
+| --- | --- |
+| `themes/neon-light.json` | Herdr `neon-light` theme with the same schema as `themes/neon.json` (top-level `background`, `foreground`, `selection`, `cursor`, `ansi`, and the full `colors` object). |
+| `themes/ghostty/neon-arcade-light` | Matching Ghostty light theme. |
+
+Light palette summary: background `#f2f2f2`, surface/popover `#ffffff`, accent `#d91b9b`, ring/working `#00a6a0`, text/foreground `#160e2b`, selection `#e2d9f2`, border `#cfcfcf`.
+
+Herdr install:
+
+```sh
+H="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
+cp themes/neon-light.json "$H/themes/neon-light.json"
+# then pick "neon-light" in Herdr's theme picker (Settings → Theme)
+```
+
+Ghostty install:
+
+```sh
+mkdir -p ~/.config/ghostty/themes
+cp themes/ghostty/neon-arcade-light ~/.config/ghostty/themes/neon-arcade-light
+# use it as your light theme in ~/.config/ghostty/config:
+#   theme = light:neon-arcade-light
+# or use it for both modes:
+#   theme = neon-arcade-light
+```
+
+> The other companion themes in `themes/` (OpenCode, omp, Hermes, Windows Terminal, iTerm2, Zed, Neovim, tmux, btop, etc.) remain dark-only. To add light variants for them, swap in the palette above manually (background `#f2f2f2`, surface `#ffffff`, text `#160e2b`, accent `#d91b9b`, ring `#00a6a0`, ANSI colors from `themes/neon-light.json`).
+
 ## What you get
 
 - **`neon` theme** — `themes/neon.json`. Terminals use `#100a20` with matching ANSI colors; panels and the sidebar use deep violet shades (`#0b0718` canvas, `#150e2b` chrome, `#1b1236` surface, `#33246a` selected). Main accents: pink `#ff5cc8`, cyan `#4bf0e6`, mint `#5df2a0`, yellow `#ffd866`, red `#ff6188`.
+- **`neon-light` theme** — `themes/neon-light.json`. Light counterpart: terminals use `#f2f2f2` with `#160e2b` text; panels use `#e6e6e6` canvas/chrome and `#ffffff` surface/popover. Main accents: magenta `#d91b9b`, teal `#00a6a0`, red `#d62865`, green `#159c57`, amber `#c48500`.
 - **OpenMono Nerd font** — `fonts/` (Regular, Bold, Italic, BoldItalic) is automatically loaded by Herdr from its home `fonts/` folder and used for both terminal (`font`) and UI (`ui_font`). Restart Herdr if the font isn't picked up.
 - **`arcade-side` sidebar** —
   - Top bar: **Search or run** button (opens the command palette) and sidebar collapse button.
