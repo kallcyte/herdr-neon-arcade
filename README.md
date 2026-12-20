@@ -1,8 +1,8 @@
-# Neon Arcade — dark neon theme for Herdr
+# Neon Arcade — dark & light neon theme for Herdr
 
-![Neon Arcade — dark neon Herdr layout with 24 animated pixel-art sprites](preview.png)
+![Neon Arcade — dark and light neon Herdr layout with 24 animated pixel-art sprites](preview.png)
 
-A **dark yet fun** theme for the [Herdr](https://herdr.dev) desktop app (tested on v0.1.21): deep violet with pink, cyan, mint, and yellow accents; **OpenMono Nerd** for both terminal and UI fonts; and **24 animated 8×8 pixel-art sprites** in both the expanded sidebar and collapsed rail.
+A **dark yet fun** theme, now with a **light mode**, for the [Herdr](https://herdr.dev) desktop app (tested on v0.1.21): deep violet (dark) or soft grey-white (light) with pink, cyan, mint, and yellow accents; **OpenMono Nerd** for both terminal and UI fonts; and **24 animated 8×8 pixel-art sprites** in both the expanded sidebar and collapsed rail.
 
 Each sprite has its own idle animation (ghost floats & blinks, heart beats, pacman chomps, fire flickers, torii lantern glows, and more):
 
@@ -40,7 +40,7 @@ Each sprite has its own idle animation (ghost floats & blinks, heart beats, pacm
 | `mods/arcade-side/pixels/` | 24 sprites: 52 SVGs (base + animation frames), 48 animated WebPs (16 px for sidebar, 18 px for rail), and `build.mjs` to rebuild. |
 | `fonts/` | OpenMono Nerd v1.002 (Regular, Bold, Italic, BoldItalic) — SIL OFL 1.1; Nerd Fonts icon licenses live in `fonts/licenses/`. |
 | `assets/sprites.webp` | Animated 24-sprite showcase for the README. |
-| `preview.png` | Preview banner. |
+| `preview.png` | Preview banner (dark and light). |
 | `scripts/build-showcase.mjs` | Generator for `assets/sprites.webp`. |
 | `RECIPE.md` | Technical brief for rebuilding the layout and mod from scratch. |
 
@@ -57,18 +57,18 @@ Steps:
    git clone --depth 1 https://github.com/kallcyte/herdr-neon-arcade.git /tmp/herdr-neon-arcade
 2. Find the Herdr home: ${HERDR_APP_HOME:-$HOME/.config/herdr-app}. If it does not exist, stop and ask me to open Herdr first.
 3. Copy these into the Herdr home without touching other files:
-   - themes/neon.json                                  -> themes/neon.json
+   - themes/neon.json, themes/neon-light.json          -> themes/  (dark + light)
    - layouts/neon-arcade.json, layouts/neon-arcade.svg -> layouts/
    - mods/arcade-side/                                 -> mods/arcade-side/  (skip .git)
    - fonts/                                            -> fonts/
-   If themes/neon.json, layouts/neon-arcade.json, or mods/arcade-side/ already exist, back them up to the same name with a .bak suffix first. Do not touch other layouts or mods (main.json, sheet-side, sheet-tabs, files, changes), settings.json, or shared.json.
+   If themes/neon.json, themes/neon-light.json, layouts/neon-arcade.json, or mods/arcade-side/ already exist, back them up to the same name with a .bak suffix first. Do not touch other layouts or mods (main.json, sheet-side, sheet-tabs, files, changes), settings.json, or shared.json.
 4. Verify with the herdr-app CLI (usually on PATH, at ~/.local/bin/herdr-app, or in ~/Applications/Herdr.app):
    - herdr-app check <home>/mods/arcade-side   (must print "check passed")
    - herdr-app do layout.switch '{"name":"neon-arcade"}'
    - herdr-app status                          (layout must be "neon-arcade", errors empty)
 5. If anything errors or the font is not picked up, report it or suggest restarting Herdr; do not edit mod code without explaining why.
 
-When done, tell me that ctrl+shift+l switches back to my previous layout and that right-clicking a space -> Sprite picks a sprite.
+When done, tell me that the light theme is available as "neon-light" in Settings → Theme, that ctrl+shift+l switches back to my previous layout and that right-clicking a space -> Sprite picks a sprite.
 ```
 
 ## Manual install
@@ -78,7 +78,7 @@ git clone --depth 1 https://github.com/kallcyte/herdr-neon-arcade.git /tmp/herdr
 H="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
 
 mkdir -p "$H/themes" "$H/layouts" "$H/mods" "$H/fonts"
-cp /tmp/herdr-neon-arcade/themes/neon.json "$H/themes/"
+cp /tmp/herdr-neon-arcade/themes/neon.json /tmp/herdr-neon-arcade/themes/neon-light.json "$H/themes/"
 cp /tmp/herdr-neon-arcade/layouts/neon-arcade.json /tmp/herdr-neon-arcade/layouts/neon-arcade.svg "$H/layouts/"
 cp -R /tmp/herdr-neon-arcade/mods/arcade-side "$H/mods/"
 cp -R /tmp/herdr-neon-arcade/fonts/. "$H/fonts/"
@@ -88,7 +88,7 @@ herdr-app do layout.switch '{"name":"neon-arcade"}'
 herdr-app status
 ```
 
-> The `cp` commands above overwrite files with the same name. If `themes/neon.json`, `layouts/neon-arcade.json`, or `mods/arcade-side/` already exist, back them up first.
+> The `cp` commands above overwrite files with the same name. If `themes/neon.json`, `themes/neon-light.json`, `layouts/neon-arcade.json`, or `mods/arcade-side/` already exist, back them up first.
 
 Herdr live-reloads mod changes in ~1 second; the layout switches immediately after `layout.switch`. To switch back, press `ctrl+shift+l` or run `herdr-app do layout.switch '{"name":"main"}'`. To uninstall, remove the copied files.
 
