@@ -15,6 +15,7 @@ Each sprite has its own idle animation (ghost floats & blinks, heart beats, pacm
 | `themes/neon.json` | Herdr `neon` theme: canvas `#0b0718`, chrome `#150e2b`, surface `#1b1236`, accent `#ff5cc8`, ring `#4bf0e6`, plus 16 ANSI colors. |
 | `themes/neon-light.json` | Herdr `neon-light` theme ("Neon Arcade Light"): canvas `#e6e6e6`, chrome `#e6e6e6`, surface `#ffffff`, background `#f2f2f2`, accent `#d91b9b`, ring `#00a6a0`, text `#160e2b`, plus 16 ANSI colors. |
 | `themes/opencode/neon-arcade.json` | OpenCode V2 custom theme (full `base` + `dark` hue ramps) using the Neon Arcade palette. |
+| `themes/opencode/neon-arcade-light.json` | OpenCode V2 light custom theme (full `base` + `light` hue ramps) using the Neon Arcade Light palette. |
 | `themes/omp/neon-arcade.json` | omp / oh-my-pi custom theme (all color tokens, 16 ANSI colors, `nerd` symbol preset). |
 | `themes/hermes/neon-arcade.yaml` | Hermes skin for CLI, TUI, and desktop (44 color tokens, spinner, branding, neon banner). |
 | `themes/ghostty/neon-arcade` | Ghostty theme: background `#100a20`, pink cursor, purple selection, 16 ANSI colors. |
@@ -23,6 +24,7 @@ Each sprite has its own idle animation (ghost floats & blinks, heart beats, pacm
 | `themes/powershell/neon-arcade.ps1` | PSReadLine syntax colors for PowerShell 7+. |
 | `themes/ghostty/shaders/neon-arcade-crt.glsl` | Ghostty CRT shader: phosphor scanlines, RGB aperture grille, bloom, vignette, subtle flicker when focused. |
 | `themes/starship/starship.toml` | Neon Arcade Starship prompt: two-line `╭─`/`╰─❯`, `neon_arcade` palette, git/language/time modules. |
+| `themes/starship/starship-light.toml` | Neon Arcade Light Starship prompt: same layout using the `neon_arcade_light` palette. |
 | `themes/zsh/neon-arcade.zsh` | `LS_COLORS`, zsh completion menu colors, and `FZF_DEFAULT_OPTS` (sourced from `~/.zshrc`). |
 | `themes/tmux/neon-arcade.conf` | tmux theme: status bar, pink session chip, cyan active window, cyan borders, purple mode. |
 | `themes/btop/neon-arcade.theme` | btop theme: purple box borders, neon gradient graphs & meters. |
@@ -97,6 +99,7 @@ The same Neon Arcade palette is also available for OpenCode, omp (oh-my-pi), Her
 | App | File | Format |
 | --- | --- | --- |
 | OpenCode (tested v2.4.4) | `themes/opencode/neon-arcade.json` | V2 custom theme: full `base` + `dark.hue` (8 hue ramps × 9 steps + `accent`, `interactive`, `neutral` aliases) |
+| OpenCode Light (tested v2.4.4) | `themes/opencode/neon-arcade-light.json` | V2 light custom theme: full `base` + `light.hue` using the Neon Arcade Light palette |
 | omp / oh-my-pi (tested v19.7.1) | `themes/omp/neon-arcade.json` | Custom JSON theme: all required + optional color tokens, 16-color `terminal.ansi`, `symbols.preset: nerd` |
 | Hermes | `themes/hermes/neon-arcade.yaml` | YAML skin for CLI/TUI/desktop: 44 color tokens, spinner, branding, `banner_logo` + `banner_hero` |
 | Ghostty (tested v1.4.0) | `themes/ghostty/neon-arcade` | Ghostty theme: background `#100a20`, cursor `#ff5cc8`, selection `#3d2a78`, 16 ANSI colors |
@@ -105,6 +108,7 @@ The same Neon Arcade palette is also available for OpenCode, omp (oh-my-pi), Her
 | PowerShell 7+ | `themes/powershell/neon-arcade.ps1` | PSReadLine syntax colors (command, string, number, comment, error, selection) |
 | Ghostty CRT shader (v1.4.0) | `themes/ghostty/shaders/neon-arcade-crt.glsl` | Shadertoy-style shader: scanlines, aperture grille, bloom, vignette, subtle chromatic fringe, focus-only flicker |
 | Starship (v1.24.0) | `themes/starship/starship.toml` | Two-line `╭─`/`╰─❯` prompt with `neon_arcade` palette; keeps all original module symbols |
+| Starship Light (v1.24.0) | `themes/starship/starship-light.toml` | Same prompt using the light `neon_arcade_light` palette |
 | zsh + fzf (fzf 0.74.5) | `themes/zsh/neon-arcade.zsh` | `LS_COLORS`, zsh completion menu colors, `FZF_DEFAULT_OPTS` |
 | tmux (v3.8) | `themes/tmux/neon-arcade.conf` | Status bar, pink session chip, cyan active window, cyan borders, purple mode; keeps `tpm` + `tmux-sensible` |
 | btop (v1.4.8) | `themes/btop/neon-arcade.theme` | 40-key btop theme with neon gradients |
@@ -254,6 +258,8 @@ A light-mode variant of the same palette is included for bright rooms and light-
 | --- | --- |
 | `themes/neon-light.json` | Herdr `neon-light` theme with the same schema as `themes/neon.json` (top-level `background`, `foreground`, `selection`, `cursor`, `ansi`, and the full `colors` object). |
 | `themes/ghostty/neon-arcade-light` | Matching Ghostty light theme. |
+| `themes/opencode/neon-arcade-light.json` | OpenCode V2 light theme (`base` + `light.hue`); select as `neon-arcade-light` with `"mode": "light"`. |
+| `themes/starship/starship-light.toml` | Starship prompt wired to the `neon_arcade_light` palette. |
 
 Light palette summary: background `#f2f2f2`, surface/popover `#ffffff`, accent `#d91b9b`, ring/working `#00a6a0`, text/foreground `#160e2b`, selection `#e2d9f2`, border `#cfcfcf`.
 
@@ -276,7 +282,24 @@ cp themes/ghostty/neon-arcade-light ~/.config/ghostty/themes/neon-arcade-light
 #   theme = neon-arcade-light
 ```
 
-> The other companion themes in `themes/` (OpenCode, omp, Hermes, Windows Terminal, iTerm2, Zed, Neovim, tmux, btop, etc.) remain dark-only. To add light variants for them, swap in the palette above manually (background `#f2f2f2`, surface `#ffffff`, text `#160e2b`, accent `#d91b9b`, ring `#00a6a0`, ANSI colors from `themes/neon-light.json`).
+OpenCode install (quit and reopen the OpenCode TUI after adding a custom theme file):
+
+```sh
+mkdir -p ~/.config/opencode/themes
+cp themes/opencode/neon-arcade-light.json ~/.config/opencode/themes/
+# in ~/.config/opencode/cli.json:
+# "theme": { "name": "neon-arcade-light", "mode": "light" }
+# or pick it with Ctrl+P → Open settings → Theme / run /themes
+```
+
+Starship install:
+
+```sh
+cp themes/starship/starship-light.toml ~/.config/starship.toml
+# reload the shell or run: exec zsh
+```
+
+> The other companion themes in `themes/` (omp, Hermes, Windows Terminal, iTerm2, Zed, Neovim, tmux, btop, etc.) remain dark-only. To add light variants for them, swap in the palette above manually (background `#f2f2f2`, surface `#ffffff`, text `#160e2b`, accent `#d91b9b`, ring `#00a6a0`, ANSI colors from `themes/neon-light.json`).
 
 ## What you get
 
