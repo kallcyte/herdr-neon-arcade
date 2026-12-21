@@ -51,11 +51,11 @@ Copy the prompt below into an AI agent that can run shell commands (Claude Code,
 
 ```text
 Install the "Neon Arcade" theme for the Herdr desktop app on my computer from this GitHub repo:
-https://github.com/kallcyte/herdr-neon-arcade
+https://github.com/kallcyte/neon-arcade
 
 Steps:
 1. Clone the repo to a temporary folder:
-   git clone --depth 1 https://github.com/kallcyte/herdr-neon-arcade.git /tmp/herdr-neon-arcade
+   git clone --depth 1 https://github.com/kallcyte/neon-arcade.git /tmp/neon-arcade
 2. Find the Herdr home: ${HERDR_APP_HOME:-$HOME/.config/herdr-app}. If it does not exist, stop and ask me to open Herdr first.
 3. Copy these into the Herdr home without touching other files:
    - themes/neon.json, themes/neon-light.json          -> themes/  (dark + light)
@@ -75,14 +75,14 @@ When done, tell me that the light theme is available as "neon-light" in Settings
 ## Manual install
 
 ```sh
-git clone --depth 1 https://github.com/kallcyte/herdr-neon-arcade.git /tmp/herdr-neon-arcade
+git clone --depth 1 https://github.com/kallcyte/neon-arcade.git /tmp/neon-arcade
 H="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
 
 mkdir -p "$H/themes" "$H/layouts" "$H/mods" "$H/fonts"
-cp /tmp/herdr-neon-arcade/themes/neon.json /tmp/herdr-neon-arcade/themes/neon-light.json "$H/themes/"
-cp /tmp/herdr-neon-arcade/layouts/neon-arcade.json /tmp/herdr-neon-arcade/layouts/neon-arcade.svg "$H/layouts/"
-cp -R /tmp/herdr-neon-arcade/mods/arcade-side "$H/mods/"
-cp -R /tmp/herdr-neon-arcade/fonts/. "$H/fonts/"
+cp /tmp/neon-arcade/themes/neon.json /tmp/neon-arcade/themes/neon-light.json "$H/themes/"
+cp /tmp/neon-arcade/layouts/neon-arcade.json /tmp/neon-arcade/layouts/neon-arcade.svg "$H/layouts/"
+cp -R /tmp/neon-arcade/mods/arcade-side "$H/mods/"
+cp -R /tmp/neon-arcade/fonts/. "$H/fonts/"
 
 herdr-app check "$H/mods/arcade-side"
 herdr-app do layout.switch '{"name":"neon-arcade"}'
@@ -129,7 +129,7 @@ Same colors as Herdr: canvas `#0b0718`, terminal background `#100a20`, chrome `#
 Clone the repo once:
 
 ```sh
-git clone --depth 1 https://github.com/kallcyte/herdr-neon-arcade.git /tmp/herdr-neon-arcade
+git clone --depth 1 https://github.com/kallcyte/neon-arcade.git /tmp/neon-arcade
 ```
 
 Each tool below is independent — install only the ones you use, and back up any file you edit or replace. Light-mode variants are covered under [Neon Arcade Light](#neon-arcade-light).
@@ -139,7 +139,7 @@ Each tool below is independent — install only the ones you use, and back up an
 ```sh
 # 1. Copy the theme
 mkdir -p ~/.config/opencode/themes
-cp /tmp/herdr-neon-arcade/themes/opencode/neon-arcade.json ~/.config/opencode/themes/
+cp /tmp/neon-arcade/themes/opencode/neon-arcade.json ~/.config/opencode/themes/
 # 2. Set it in ~/.config/opencode/cli.json (keep other keys):
 #      "theme": { "name": "neon-arcade", "mode": "dark" }
 #    or pick neon-arcade via Ctrl+P → Open settings → Theme
@@ -152,7 +152,7 @@ cp /tmp/herdr-neon-arcade/themes/opencode/neon-arcade.json ~/.config/opencode/th
 ```sh
 # 1. Copy the theme
 mkdir -p ~/.omp/agent/themes
-cp /tmp/herdr-neon-arcade/themes/omp/neon-arcade.json ~/.omp/agent/themes/
+cp /tmp/neon-arcade/themes/omp/neon-arcade.json ~/.omp/agent/themes/
 # 2. Select it for dark and light mode
 omp config set theme.dark neon-arcade
 omp config set theme.light neon-arcade
@@ -165,7 +165,7 @@ omp config get theme.dark      # should print "neon-arcade"
 ```sh
 # 1. Copy the skin
 mkdir -p ~/.hermes/skins
-cp /tmp/herdr-neon-arcade/themes/hermes/neon-arcade.yaml ~/.hermes/skins/
+cp /tmp/neon-arcade/themes/hermes/neon-arcade.yaml ~/.hermes/skins/
 # 2. Activate it (applies live to CLI/TUI/desktop)
 hermes skin use neon-arcade
 # 3. Verify
@@ -180,7 +180,7 @@ hermes skin list               # should mark * neon-arcade
 #      macOS:   ~/Library/Application Support/limusic/matugen.css
 #      Windows: %APPDATA%\limusic\matugen.css
 mkdir -p ~/.config/limusic
-cp /tmp/herdr-neon-arcade/themes/limusic/neon-arcade.css ~/.config/limusic/matugen.css
+cp /tmp/neon-arcade/themes/limusic/neon-arcade.css ~/.config/limusic/matugen.css
 # 2. In Limusic, turn on Settings → Appearance → Wallpaper palette
 #    (Limusic only reads the file while this is on, then reloads it live)
 ```
@@ -190,7 +190,7 @@ cp /tmp/herdr-neon-arcade/themes/limusic/neon-arcade.css ~/.config/limusic/matug
 ```sh
 # 1. Copy the theme
 mkdir -p ~/.config/ghostty/themes
-cp /tmp/herdr-neon-arcade/themes/ghostty/neon-arcade ~/.config/ghostty/themes/
+cp /tmp/neon-arcade/themes/ghostty/neon-arcade ~/.config/ghostty/themes/
 # 2. Set in ~/.config/ghostty/config (keep other lines):
 #      theme = neon-arcade
 # 3. Validate (Ghostty reloads config live)
@@ -202,7 +202,7 @@ ghostty +validate-config
 ```sh
 # 1. Copy the shader
 mkdir -p ~/.config/ghostty/shaders
-cp /tmp/herdr-neon-arcade/themes/ghostty/shaders/neon-arcade-crt.glsl ~/.config/ghostty/shaders/
+cp /tmp/neon-arcade/themes/ghostty/shaders/neon-arcade-crt.glsl ~/.config/ghostty/shaders/
 # 2. Add to ~/.config/ghostty/config:
 #      custom-shader = ~/.config/ghostty/shaders/neon-arcade-crt.glsl
 # 3. Reload Ghostty's config (cmd+shift+, on macOS)
@@ -212,10 +212,10 @@ cp /tmp/herdr-neon-arcade/themes/ghostty/shaders/neon-arcade-crt.glsl ~/.config/
 
 ```sh
 # 1. Copy the prompt (back up any existing ~/.config/starship.toml first)
-cp /tmp/herdr-neon-arcade/themes/starship/starship.toml ~/.config/starship.toml
+cp /tmp/neon-arcade/themes/starship/starship.toml ~/.config/starship.toml
 # 2. Copy the zsh colors (LS_COLORS, completion, fzf)
 mkdir -p ~/.config/neon-arcade
-cp /tmp/herdr-neon-arcade/themes/zsh/neon-arcade.zsh ~/.config/neon-arcade/shell.zsh
+cp /tmp/neon-arcade/themes/zsh/neon-arcade.zsh ~/.config/neon-arcade/shell.zsh
 # 3. Add to ~/.zshrc:
 #      [[ -f "$HOME/.config/neon-arcade/shell.zsh" ]] && source "$HOME/.config/neon-arcade/shell.zsh"
 # 4. Activate
@@ -226,7 +226,7 @@ exec zsh
 
 ```sh
 # 1. Back up ~/.tmux.conf if it exists, then replace it
-cp /tmp/herdr-neon-arcade/themes/tmux/neon-arcade.conf ~/.tmux.conf
+cp /tmp/neon-arcade/themes/tmux/neon-arcade.conf ~/.tmux.conf
 # 2. Reload
 tmux source-file ~/.tmux.conf
 ```
@@ -236,7 +236,7 @@ tmux source-file ~/.tmux.conf
 ```sh
 # 1. Copy the theme
 mkdir -p ~/.config/btop/themes
-cp /tmp/herdr-neon-arcade/themes/btop/neon-arcade.theme ~/.config/btop/themes/
+cp /tmp/neon-arcade/themes/btop/neon-arcade.theme ~/.config/btop/themes/
 # 2. Set in ~/.config/btop/btop.conf (keep other keys):
 #      color_theme = "neon-arcade"
 # 3. Restart btop
@@ -247,7 +247,7 @@ cp /tmp/herdr-neon-arcade/themes/btop/neon-arcade.theme ~/.config/btop/themes/
 ```sh
 # 1. Copy the theme
 mkdir -p ~/.config/zed/themes
-cp /tmp/herdr-neon-arcade/themes/zed/neon-arcade.json ~/.config/zed/themes/
+cp /tmp/neon-arcade/themes/zed/neon-arcade.json ~/.config/zed/themes/
 # 2. In ~/.config/zed/settings.json set (keep other keys):
 #      "theme": { "mode": "dark", "dark": "Neon Arcade" }
 # 3. Restart Zed if "Neon Arcade" isn't in the theme picker yet
@@ -258,9 +258,9 @@ cp /tmp/herdr-neon-arcade/themes/zed/neon-arcade.json ~/.config/zed/themes/
 ```sh
 # 1. Copy the colorscheme, plugin spec, and lualine theme
 mkdir -p ~/.config/nvim/colors ~/.config/nvim/lua/plugins ~/.config/nvim/lua/lualine/themes
-cp /tmp/herdr-neon-arcade/themes/neovim/neon-arcade.lua ~/.config/nvim/colors/
-cp /tmp/herdr-neon-arcade/themes/neovim/plugins-neon-arcade.lua ~/.config/nvim/lua/plugins/neon-arcade.lua
-cp /tmp/herdr-neon-arcade/themes/neovim/lualine-neon-arcade.lua ~/.config/nvim/lua/lualine/themes/neon-arcade.lua
+cp /tmp/neon-arcade/themes/neovim/neon-arcade.lua ~/.config/nvim/colors/
+cp /tmp/neon-arcade/themes/neovim/plugins-neon-arcade.lua ~/.config/nvim/lua/plugins/neon-arcade.lua
+cp /tmp/neon-arcade/themes/neovim/lualine-neon-arcade.lua ~/.config/nvim/lua/lualine/themes/neon-arcade.lua
 # 2. Restart Neovim; the plugin spec sets LazyVim colorscheme = "neon-arcade"
 ```
 
@@ -271,7 +271,7 @@ cp /tmp/herdr-neon-arcade/themes/neovim/lualine-neon-arcade.lua ~/.config/nvim/l
 #      macOS:   ~/Library/Application Support/lazygit/config.yml
 #      Linux:   ~/.config/lazygit/config.yml
 #      Windows: %APPDATA%\lazygit\config.yml
-cp /tmp/herdr-neon-arcade/themes/lazygit/neon-arcade.yml "$HOME/Library/Application Support/lazygit/config.yml"
+cp /tmp/neon-arcade/themes/lazygit/neon-arcade.yml "$HOME/Library/Application Support/lazygit/config.yml"
 # 2. Open lazygit; the new colors apply immediately
 ```
 
@@ -280,7 +280,7 @@ cp /tmp/herdr-neon-arcade/themes/lazygit/neon-arcade.yml "$HOME/Library/Applicat
 ```sh
 # 1. Copy the partial theme override (back up any existing file first)
 mkdir -p ~/.config/yazi
-cp /tmp/herdr-neon-arcade/themes/yazi/theme.toml ~/.config/yazi/theme.toml
+cp /tmp/neon-arcade/themes/yazi/theme.toml ~/.config/yazi/theme.toml
 # 2. Restart Yazi
 ```
 
@@ -289,7 +289,7 @@ cp /tmp/herdr-neon-arcade/themes/yazi/theme.toml ~/.config/yazi/theme.toml
 ```sh
 # 1. Copy the config (back up any existing file first)
 mkdir -p ~/.config/fastfetch
-cp /tmp/herdr-neon-arcade/themes/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
+cp /tmp/neon-arcade/themes/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
 # 2. Run it
 fastfetch
 ```
@@ -299,7 +299,7 @@ fastfetch
 ```sh
 # 1. Copy the Dynamic Profile
 mkdir -p "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
-cp /tmp/herdr-neon-arcade/themes/iterm2/neon-arcade.json "$HOME/Library/Application Support/iTerm2/DynamicProfiles/"
+cp /tmp/neon-arcade/themes/iterm2/neon-arcade.json "$HOME/Library/Application Support/iTerm2/DynamicProfiles/"
 # 2. Select the Neon Arcade profile in Settings → Profiles
 #    or import themes/iterm2/neon-arcade.itermcolors via Settings → Profiles → Colors → Color Presets → Import
 ```
@@ -321,7 +321,7 @@ cp /tmp/herdr-neon-arcade/themes/iterm2/neon-arcade.json "$HOME/Library/Applicat
 ```sh
 # 1. Copy the 5K wallpaper
 mkdir -p ~/Pictures/Neon-Arcade
-cp /tmp/herdr-neon-arcade/assets/neon-arcade-wallpaper.png ~/Pictures/Neon-Arcade/
+cp /tmp/neon-arcade/assets/neon-arcade-wallpaper.png ~/Pictures/Neon-Arcade/
 # 2. Set it as the desktop picture (the .svg beside it is for resizing)
 osascript -e 'tell application "Finder" to set desktop picture to POSIX file (POSIX path of (path to home folder) & "Pictures/Neon-Arcade/neon-arcade-wallpaper.png")'
 ```
@@ -329,10 +329,10 @@ osascript -e 'tell application "Finder" to set desktop picture to POSIX file (PO
 Or use an AI agent prompt:
 
 ```text
-Install the "Neon Arcade" companion themes from https://github.com/kallcyte/herdr-neon-arcade on my computer. Go through the steps below; skip any tool that is not installed (tell me which ones you skipped). Back up every config file you edit or replace to the same name with .bak-<timestamp> first, merge config edits instead of removing unrelated keys, and do not touch unrelated themes or settings.
+Install the "Neon Arcade" companion themes from https://github.com/kallcyte/neon-arcade on my computer. Go through the steps below; skip any tool that is not installed (tell me which ones you skipped). Back up every config file you edit or replace to the same name with .bak-<timestamp> first, merge config edits instead of removing unrelated keys, and do not touch unrelated themes or settings.
 
 1. Clone the repo to a temporary folder:
-   git clone --depth 1 https://github.com/kallcyte/herdr-neon-arcade.git /tmp/herdr-neon-arcade
+   git clone --depth 1 https://github.com/kallcyte/neon-arcade.git /tmp/neon-arcade
 
 2. OpenCode:
    - Copy themes/opencode/neon-arcade.json to ~/.config/opencode/themes/neon-arcade.json.
