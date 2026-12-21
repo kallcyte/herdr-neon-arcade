@@ -1,0 +1,152 @@
+/* Neon Arcade for Limusic
+ *
+ * Limusic's supported theming hook is its Matugen / wallpaper palette stylesheet:
+ *
+ *   Windows: %APPDATA%\limusic\matugen.css
+ *   Linux:   ~/.config/limusic/matugen.css
+ *   macOS:   ~/Library/Application Support/limusic/matugen.css
+ *
+ * Copy this file there, then turn on Settings > Appearance > Wallpaper palette.
+ * Limusic only reads the file while that switch is on, and reloads it live when
+ * it changes. The dark block is Neon Arcade; the light block is Neon Arcade Light.
+ *
+ * Token mapping (Neon Arcade):
+ *   background   canvas        #0b0718
+ *   muted        dark surface  #211641
+ *   sidebar      chrome        #150e2b
+ *   card         surface       #1b1236
+ *   popover      popover       #1f1540
+ *   secondary    raised        #271a4c
+ *   sidebar-accent hover       #2a1d52
+ *   border/input border        #2e2159
+ *   primary      accent pink   #ff5cc8
+ *   ring         cyan          #4bf0e6
+ *   destructive  red           #ff6188
+ *   foreground   text          #ece7ff
+ *   muted-fg     muted text    #b3a8dd
+ */
+
+html.matugen-theme {
+	/* Neon Arcade Light */
+	--background: #f2f2f2;
+	--foreground: #160e2b;
+
+	--card: #ffffff;
+	--card-foreground: #160e2b;
+
+	--popover: #ffffff;
+	--popover-foreground: #160e2b;
+
+	--primary: #d91b9b;
+	--primary-foreground: #ffffff;
+
+	--secondary: #ebebeb;
+	--secondary-foreground: #160e2b;
+
+	--muted: #e4e0ec;
+	--muted-foreground: #5a536e;
+
+	--accent: #d91b9b;
+	--accent-foreground: #ffffff;
+
+	--destructive: #d62865;
+	--destructive-foreground: #ffffff;
+
+	--border: #cfcfcf;
+	--input: #cfcfcf;
+	--outline: #7d7691;
+	--ring: #00a6a0;
+
+	--chart-1: #d91b9b;
+	--chart-2: #00a6a0;
+	--chart-3: #159c57;
+	--chart-4: #c48500;
+	--chart-5: #8f3fd9;
+
+	--sidebar: #e6e6e6;
+	--sidebar-foreground: #160e2b;
+	--sidebar-primary: #d91b9b;
+	--sidebar-primary-foreground: #ffffff;
+	--sidebar-accent: #e2d9f2;
+	--sidebar-accent-foreground: #160e2b;
+	--sidebar-border: #cfcfcf;
+	--sidebar-ring: #00a6a0;
+
+	--radius: 0.5rem;
+	--font-sans: 'Oxanium Variable', sans-serif;
+	--font-heading: 'Oxanium Variable', sans-serif;
+
+	--shadow-2xs: 0 1px 2px rgb(22 14 43 / 0.05);
+	--shadow-xs: 0 1px 3px rgb(22 14 43 / 0.07);
+	--shadow-sm: 0 2px 6px rgb(22 14 43 / 0.08), 0 1px 2px rgb(22 14 43 / 0.05);
+	--shadow-md: 0 6px 18px rgb(22 14 43 / 0.1), 0 2px 4px rgb(22 14 43 / 0.06);
+	--shadow-lg: 0 12px 32px rgb(22 14 43 / 0.14), 0 4px 8px rgb(22 14 43 / 0.07);
+	--shadow-xl: 0 20px 48px rgb(22 14 43 / 0.18), 0 8px 14px rgb(22 14 43 / 0.08);
+	--shadow-2xl: 0 28px 64px rgb(22 14 43 / 0.24);
+}
+
+html.matugen-theme.dark {
+	/* Neon Arcade */
+	--background: #0b0718;
+	--foreground: #ece7ff;
+
+	--card: #1b1236;
+	--card-foreground: #ece7ff;
+
+	--popover: #1f1540;
+	--popover-foreground: #ece7ff;
+
+	--primary: #ff5cc8;
+	--primary-foreground: #1c0b2c;
+
+	--secondary: #271a4c;
+	--secondary-foreground: #ece7ff;
+
+	--muted: #211641;
+	--muted-foreground: #b3a8dd;
+
+	--accent: #ff5cc8;
+	--accent-foreground: #1c0b2c;
+
+	--destructive: #ff6188;
+	--destructive-foreground: #1c0b2c;
+
+	--border: #2e2159;
+	--input: #2e2159;
+	--outline: #6d6396;
+	--ring: #4bf0e6;
+
+	--chart-1: #ff5cc8;
+	--chart-2: #4bf0e6;
+	--chart-3: #5df2a0;
+	--chart-4: #ffd866;
+	--chart-5: #d57bff;
+
+	--sidebar: #150e2b;
+	--sidebar-foreground: #ece7ff;
+	--sidebar-primary: #ff5cc8;
+	--sidebar-primary-foreground: #1c0b2c;
+	--sidebar-accent: #2a1d52;
+	--sidebar-accent-foreground: #ece7ff;
+	--sidebar-border: #2e2159;
+	--sidebar-ring: #4bf0e6;
+
+	--shadow-2xs: 0 1px 2px rgb(4 2 12 / 0.4);
+	--shadow-xs: 0 1px 3px rgb(4 2 12 / 0.45);
+	--shadow-sm: 0 2px 6px rgb(4 2 12 / 0.5), 0 1px 2px rgb(4 2 12 / 0.4);
+	--shadow-md: 0 6px 18px rgb(4 2 12 / 0.55), 0 2px 4px rgb(4 2 12 / 0.45);
+	--shadow-lg: 0 12px 32px rgb(4 2 12 / 0.6), 0 4px 8px rgb(4 2 12 / 0.45);
+	--shadow-xl: 0 20px 48px rgb(4 2 12 / 0.65), 0 8px 14px rgb(4 2 12 / 0.45);
+	--shadow-2xl: 0 28px 64px rgb(4 2 12 / 0.7);
+}
+
+/* Text selection follows the Ghostty selection colors (#3d2a78 dark, #e2d9f2 light). */
+html.matugen-theme ::selection {
+	background: #e2d9f2;
+	color: #160e2b;
+}
+
+html.matugen-theme.dark ::selection {
+	background: #3d2a78;
+	color: #ece7ff;
+}
