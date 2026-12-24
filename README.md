@@ -58,7 +58,15 @@ scripts/apply.sh ghostty tmux  # only these
 scripts/apply.sh --crt         # also enable the Ghostty CRT shader
 ```
 
-On Windows, use `scripts/apply.ps1` (needs PowerShell 7+):
+On Windows, use `scripts/apply.ps1` (needs PowerShell 7+). Install the prerequisites, open a new window and clone the repo:
+
+```powershell
+winget install Git.Git Microsoft.PowerShell
+git clone https://github.com/kallcyte/neon-arcade.git
+cd neon-arcade
+```
+
+Then run it:
 
 ```powershell
 pwsh -ExecutionPolicy Bypass -File scripts\apply.ps1 -List
