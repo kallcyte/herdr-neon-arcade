@@ -36,6 +36,7 @@ Each sprite has its own idle animation (ghost floats & blinks, heart beats, pacm
 | `themes/iterm2/neon-arcade.json` + `.itermcolors` | iTerm2 Dynamic Profile and importable color preset. |
 | `themes/limusic/neon-arcade.css` | Limusic Matugen/wallpaper palette stylesheet: Neon Arcade (dark) + Neon Arcade Light (light). |
 | `assets/neon-arcade-wallpaper.png` + `.svg` | 5K desktop wallpaper (5120×2880) with the repo's pixel-art sprites and neon arcade grid. |
+| `assets/neon-arcade-pixel-city.jpg` | Pixel-art neon city wallpaper (1920×1080), set by the apply scripts. |
 | `layouts/neon-arcade.json` + `.svg` | `neon-arcade` layout (clone of `main` v0.1.21) with four sidebar blocks pointing to the `arcade-side` mod. |
 | `mods/arcade-side/` | Clone of `sheet-side` v0.1.21: Spaces + Agents lists, right-click menus, and a 6×4 **Sprite picker**. Code: `main.js`, `spaces.js`, `menus.js`, `agents.js`, `sidebar.js`. |
 | `mods/arcade-side/pixels/` | 24 sprites: 52 SVGs (base + animation frames), 48 animated WebPs (16 px for sidebar, 18 px for rail), and `build.mjs` to rebuild. |
@@ -44,6 +45,36 @@ Each sprite has its own idle animation (ghost floats & blinks, heart beats, pacm
 | `preview.png` | Preview banner (dark and light). |
 | `scripts/build-showcase.mjs` | Generator for `assets/sprites.webp`. |
 | `RECIPE.md` | Technical brief for rebuilding the layout and mod from scratch. |
+
+## Apply to every installed app
+
+`scripts/apply.sh` (Linux, macOS) detects which supported apps you have and applies the dark Neon Arcade theme to each:
+
+```sh
+scripts/apply.sh --list        # what was detected
+scripts/apply.sh --dry-run     # what would change
+scripts/apply.sh               # apply, after one confirmation
+scripts/apply.sh ghostty tmux  # only these
+scripts/apply.sh --crt         # also enable the Ghostty CRT shader
+```
+
+On Windows, use `scripts/apply.ps1` (needs PowerShell 7+):
+
+```powershell
+pwsh -ExecutionPolicy Bypass -File scripts\apply.ps1 -List
+pwsh -ExecutionPolicy Bypass -File scripts\apply.ps1 -DryRun
+pwsh -ExecutionPolicy Bypass -File scripts\apply.ps1
+pwsh -ExecutionPolicy Bypass -File scripts\apply.ps1 windowsterminal powershell wallpaper
+```
+
+Every file they change is first copied to `<file>.bak-<timestamp>`, and running them again changes nothing. Starship, Yazi, fastfetch and Limusic configs that are already Neon Arcade variants are kept unless you pass `--force` (`-Force`). Lines marked `MANUAL` need a hand edit.
+
+| Script | Covers |
+| --- | --- |
+| `apply.sh` | Herdr, omp, OpenCode, Hermes, Limusic, Ghostty, Starship, bash/zsh, tmux, btop, Zed, Neovim, lazygit, Yazi, fastfetch, iTerm2, wallpaper (Omarchy, macOS) |
+| `apply.ps1` | Herdr, omp, OpenCode, Hermes, Limusic, Windows Terminal, PowerShell, Starship, Zed, Neovim, lazygit, Yazi, fastfetch, wallpaper |
+
+Both set `assets/neon-arcade-pixel-city.jpg` (1920×1080) as the wallpaper. Windows Terminal's `settings.json` is rewritten without its comments; the backup keeps them.
 
 ## Install via AI agent (copy-paste prompt)
 
